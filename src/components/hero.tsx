@@ -5,7 +5,7 @@ export default function Hero() {
 	return (
 		<section className="hero wrap pt-4 pb-20 lg:pb-28">
 			<p className="hero-status max-w-[24ch] text-lg leading-snug">
-				Software engineer in Varese, Italy. Open to freelance work.
+				Software engineer in Varese, Italy.
 			</p>
 
 			<div className="hero-title lg:pl-8">
