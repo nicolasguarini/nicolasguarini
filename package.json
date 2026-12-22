@@ -20,7 +20,7 @@
     "gsap": "^3.15.1",
     "katex": "^0.18.5",
     "mermaid": "^12.2.0",
-    "next": "^16.3.4",
+    "next": "^16.5.3",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "react-markdown": "^10.1.0",
@@ -37,8 +37,12 @@
     "@types/react-dom": "^19.2.7",
     "@types/react-syntax-highlighter": "^15.5.13",
     "eslint": "^9.39.5",
-    "eslint-config-next": "^16.3.4",
+    "eslint-config-next": "^16.5.3",
     "postcss": "^8.5.28",
     "typescript": "^5.9.3"
+  },
+  "overrides": {
+    "katex": "$katex",
+    "postcss-selector-parser": "^6.1.5"
   }
 }
