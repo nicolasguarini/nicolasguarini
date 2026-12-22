@@ -1,7 +1,3 @@
-export const capitalizeFirstLetter = (string: string) => {
-    return string.charAt(0).toUpperCase() + string.slice(1);
-}
-
 export const formatDate = (dateString: string): string => {
     const date = new Date(dateString);
     
@@ -23,3 +19,7 @@ export const calculateReadingTime = (contentLength: number): number => {
     
     return readingTime;
 }
+
+/** Per la classe `text-fit`: i domini non si possono spezzare, quindi il corpo dipende dalla parola piu' lunga. */
+export const fitStyle = (text: string) =>
+    ({ '--chars': Math.max(...text.split(/[\s-]/).map((word) => word.length)) }) as React.CSSProperties;

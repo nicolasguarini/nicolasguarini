@@ -91,19 +91,12 @@ export default function RootLayout({
 	return (
 		<html lang="en" className={geist.variable}>
 			<head>
-				<link rel="icon" href="/assets/site-icon.jpg" type="image/x-icon" />
 				<script async src="https://analytics.eu.umami.is/script.js" data-website-id="f46815ab-ab14-48f0-92bc-c2f871678b7c"></script>
 			</head>
-			<body className="bg-black text-ink font-geist">
-				<div>
-					<Navbar />
-
-					<main className='max-w-[1280px] m-auto px-4'>
-						{children}
-					</main>
-
-					<Footer />
-				</div>
+			<body className="font-sans">
+				<Navbar />
+				<main>{children}</main>
+				<Footer />
 
 				<JsonLd id="person-jsonld" data={personSchema} />
 				<JsonLd id="website-jsonld" data={websiteSchema} />

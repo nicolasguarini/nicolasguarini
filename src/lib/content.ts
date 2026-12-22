@@ -27,7 +27,10 @@ export type Project = {
 	finishedDate?: string;
 	url?: string;
 	updatedAt?: string;
+	/** Anteprima social */
 	featuredImage?: string;
+	/** Immagine nelle liste e in testa alla pagina; senza, si usa il primo screenshot */
+	cover?: string;
 	images?: { src: string; alt?: string }[];
 	contentLength: number;
 	content: string;
@@ -61,5 +64,7 @@ export const getProjects = (type?: Project['type'], limit?: number) =>
 		.filter((p) => !type || p.type === type)
 		.sort(byDateDesc((p) => p.startedDate))
 		.slice(0, limit);
+
+export const coverOf = (project: Project) => project.cover ?? project.images?.[0]?.src;
 
 export const getProject = (slug: string) => getProjects().find((p) => p.slug === slug) ?? null;

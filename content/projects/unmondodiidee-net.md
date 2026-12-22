@@ -9,6 +9,7 @@ finishedDate: "2023-09-22"
 url: "https://unmondodiidee.net"
 updatedAt: "2024-08-13T14:39:49Z"
 featuredImage: "/content/unmondodiidee-net/59d77654f028930cf601f134b6cf41b81a4d2c02.png"
+cover: "/assets/covers/unmondodiidee-net.jpg"
 images: [{"src":"/content/unmondodiidee-net/45aa8371fb7489f6c9ec9fc9d09e2bbb22b6b190.jpg"}]
 ---
 

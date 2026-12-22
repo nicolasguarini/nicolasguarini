@@ -1,4 +1,4 @@
-import PostCard from "@/src/components/postCard";
+import PostList from "@/src/components/postList";
 import { getPosts } from "@/src/lib/content";
 import { Metadata } from "next";
 import PageHeader from "@/src/components/layout/pageHeader";
@@ -14,24 +14,16 @@ export const metadata: Metadata = {
 }
 
 export default async function Page() {
-    const posts = getPosts(100);
-    
     return (
-        <div>
+        <>
             <PageHeader
-            	title="Blog"
-            	breadcrumbs={[{ label: "Blog" }]}
-            	intro="Thoughts, experiences, and insights on software engineering, tech adventures, and the tools I use. Join me on my journey through the ever-evolving tech world."
-            /> 
-
-            <div className="flex flex-wrap gap-14 gap-y-24 items-center justify-center mb-32 bg-hero">
-                {posts.map((post) => (
-                    <div key={post.slug} className="max-w-lg">
-                        <PostCard post={post}></PostCard>
-                    </div>
-                ))}
+                title="Blog"
+                breadcrumbs={[{ label: "Blog" }]}
+                intro="Thoughts, experiences, and insights on software engineering, tech adventures, and the tools I use. Join me on my journey through the ever-evolving tech world."
+            />
+            <div className="wrap pb-20 lg:pb-28">
+                <PostList posts={getPosts()} />
             </div>
-        </div>
-            
-    )
+        </>
+    );
 }
