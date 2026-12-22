@@ -159,13 +159,13 @@ export default function About() {
 
       <div className="wrap grid items-start gap-x-12 gap-y-8 pt-16 pb-6 lg:grid-cols-[1fr_2.4fr] lg:pt-24">
         <Image
-          src="/assets/propic.jpg"
+          src="/assets/nicolas-guarini.jpg"
           alt="Nicolas Guarini"
-          width={640}
-          height={640}
+          width={1280}
+          height={1600}
           priority
-          sizes="(max-width: 1024px) 60vw, 28vw"
-          className="aspect-square w-3/5 object-cover lg:w-full"
+          sizes="(max-width: 1024px) 80vw, 28vw"
+          className="aspect-[4/5] w-4/5 sm:w-3/5 object-cover lg:w-full"
         />
         <div className="flex max-w-[62ch] flex-col gap-6 text-[clamp(1.25rem,1.7vw,1.5rem)] leading-normal">
           <p>

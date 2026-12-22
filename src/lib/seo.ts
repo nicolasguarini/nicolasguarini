@@ -17,7 +17,7 @@ export const personSchema = {
 	'@id': `${baseUrl}/#person`,
 	name: SITE_NAME,
 	url: baseUrl,
-	image: `${baseUrl}/assets/propic.jpg`,
+	image: `${baseUrl}/assets/nicolas-guarini.jpg`,
 	email: 'mailto:web@nicolasguarini.it',
 	jobTitle: 'Software Engineer',
 	description: SITE_DESCRIPTION,
