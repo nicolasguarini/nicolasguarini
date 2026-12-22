@@ -2,7 +2,7 @@ import { baseUrl } from './env';
 
 export const SITE_NAME = 'Nicolas Guarini';
 export const SITE_DESCRIPTION =
-	'Software engineer at Elmec Informatica, working on backend services and the infrastructure they run on. MSc in Computer Science. Open to freelance work.';
+	'Software engineer at Elmec Informatica, working on backend services and the infrastructure they run on. MSc in Computer Science.';
 
 export const SOCIAL_PROFILES = [
 	'https://github.com/nicolasguarini',
