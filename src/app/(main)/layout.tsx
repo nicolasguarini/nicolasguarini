@@ -1,6 +1,7 @@
 import { Analytics } from '@vercel/analytics/react';
 import '../../styles/globals.css';
 import type { Metadata } from 'next';
+import CursorDots from '@/src/components/cursorDots';
 import Navbar from '@/src/components/layout/navbar';
 import Footer from '@/src/components/layout/footer';
 import { SpeedInsights } from "@vercel/speed-insights/next"
@@ -94,6 +95,7 @@ export default function RootLayout({
 				<script async src="https://analytics.eu.umami.is/script.js" data-website-id="f46815ab-ab14-48f0-92bc-c2f871678b7c"></script>
 			</head>
 			<body className="font-sans">
+				<CursorDots />
 				<Navbar />
 				<main>{children}</main>
 				<Footer />

@@ -187,7 +187,7 @@ export default function About() {
       <Timeline title="Work" entries={WORK} />
       <Timeline title="Education" entries={EDUCATION} />
 
-      <section className="bg-blue text-white">
+      <section className="band text-white">
         <div className="wrap py-20 lg:py-28">
           <SectionHead title="Latest posts" href="/blog" link="All posts" />
           <PostList posts={getPosts(4)} />

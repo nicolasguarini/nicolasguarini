@@ -90,11 +90,11 @@
   &:hover { border-color: #fff; }
 }
 
-/* Sotto testo e menu i puntini si spengono, cosi' il contrasto non dipende dall'animazione */
+/* Sotto testo e menu i puntini restano tenui, cosi' il contrasto non dipende dall'animazione */
 .hero-mask { mask-image: linear-gradient(to top, #000 0, #000 12rem, transparent 20rem); }
 
 .header-mask {
-  mask-image: linear-gradient(to right, transparent 40%, #000 90%), linear-gradient(to bottom, transparent 4rem, #000 10rem);
+  mask-image: linear-gradient(to right, rgb(0 0 0 / 0.28) 40%, #000 90%), linear-gradient(to bottom, transparent 4rem, #000 10rem);
   mask-composite: intersect;
 }
 
@@ -104,10 +104,14 @@
 
 @media (min-width: 1024px) {
   .hero-mask {
-    mask-image: linear-gradient(to right, transparent 30%, rgb(0 0 0 / 0.12) 48%, #000 70%), linear-gradient(to bottom, transparent 4rem, #000 11rem);
+    mask-image: linear-gradient(to right, rgb(0 0 0 / 0.28) 45%, #000 70%), linear-gradient(to bottom, transparent 4rem, #000 11rem);
     mask-composite: intersect;
   }
 }
+
+/* Fascia blu: il fondo sta sotto ai puntini del mouse (-1), il testo sopra */
+.band { position: relative; }
+.band::before { content: ''; position: absolute; inset: 0; z-index: -2; background: var(--color-blue); }
 
 .prose {
   --tw-prose-body: var(--color-ink);

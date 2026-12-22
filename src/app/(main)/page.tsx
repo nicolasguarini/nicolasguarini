@@ -82,7 +82,7 @@ export default function Home() {
 				<ProjectGrid projects={getProjects('client', 3)} lead />
 			</section>
 
-			<section className="bg-blue text-white">
+			<section className="band text-white">
 				<div className="wrap py-20 lg:py-32">
 					<SectionHead title="Latest posts" href="/blog" link="All posts" />
 					<PostList posts={getPosts(4)} />
