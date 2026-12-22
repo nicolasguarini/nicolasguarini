@@ -176,9 +176,10 @@ export default function About() {
             programming and data analysis at university.
           </p>
           <p>
-            In my free time, I love creating and playing music, and I&apos;m extremely passionate about
-            chess and strategy games in general. I&apos;ve also won a few Rubik&apos;s cube speedsolving
-            competitions, averaging about 13 seconds of resolution time.
+            In my free time, I love creating and playing music. I&apos;m extremely passionate about
+            aviation and flight simulation, and about chess and strategy games in general. I&apos;ve also
+            won a few Rubik&apos;s cube speedsolving competitions, averaging about 13 seconds of
+            resolution time.
           </p>
         </div>
       </div>
