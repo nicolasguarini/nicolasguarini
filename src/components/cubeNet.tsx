@@ -144,7 +144,7 @@ export default function CubeNet() {
 						/>
 						{face === 0 ? (
 							<Image
-								src="/assets/nicolas-guarini-face.jpg"
+								src="/assets/propic.jpg"
 								alt="Nicolas Guarini"
 								width={240}
 								height={240}

@@ -3,11 +3,11 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import Face, { toneFor } from '../face';
-import { SECTIONS } from '@/src/lib/links';
+import { MENU } from '@/src/lib/links';
 
 export default function Navbar() {
 	const pathName = usePathname();
-	const current = (href: string) => (pathName.startsWith(href) ? ('page' as const) : undefined);
+	const current = (href: string) => ((href === '/' ? pathName === '/' : pathName.startsWith(href)) ? ('page' as const) : undefined);
 
 	return (
 		<header className="wrap flex h-20 items-center justify-between">
@@ -18,7 +18,7 @@ export default function Navbar() {
 
 			<nav aria-label="Main" className="hidden md:block">
 				<ul className="flex">
-					{SECTIONS.map(({ href, label }) => (
+					{MENU.map(({ href, label }) => (
 						<li key={href}>
 							<Link
 								href={href}
@@ -38,10 +38,15 @@ export default function Navbar() {
 				id="menu"
 				popover="auto"
 				aria-label="Mobile"
-				className="inset-0 m-0 h-dvh max-h-none w-full max-w-none bg-ink p-1 text-white"
+				className="inset-0 m-0 h-dvh max-h-none w-full max-w-none flex-col bg-ink text-white open:flex"
 			>
-				<ul className="grid h-full grid-cols-2 grid-rows-3 gap-1">
-					{SECTIONS.map(({ href, label }) => (
+				{/* Stessa riga dell'intestazione: Close compare dov'era Menu */}
+				<div className="wrap flex h-20 w-full shrink-0 items-center justify-between">
+					<span className="text-xl font-semibold tracking-tight">Nicolas Guarini</span>
+					<button type="button" popoverTarget="menu" popoverTargetAction="hide" className="btn min-h-11 border-white px-4">Close</button>
+				</div>
+				<ul className="grid min-h-0 flex-1 grid-cols-2 grid-rows-3 gap-1 p-1 pt-0">
+					{MENU.map(({ href, label }) => (
 						<li key={href}>
 							<Link
 								href={href}
@@ -53,16 +58,6 @@ export default function Navbar() {
 							</Link>
 						</li>
 					))}
-					<li>
-						<button
-							type="button"
-							popoverTarget="menu"
-							popoverTargetAction="hide"
-							className="flex h-full w-full items-end bg-cube-u p-4 text-2xl font-semibold tracking-tight text-ink -outline-offset-4"
-						>
-							Close
-						</button>
-					</li>
 				</ul>
 			</nav>
 		</header>
