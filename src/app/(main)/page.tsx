@@ -36,12 +36,12 @@ export default function Home() {
 			<section className="border-t">
 				<div className="wrap grid items-center gap-x-16 gap-y-10 py-20 lg:grid-cols-[1fr_1.6fr] lg:py-32">
 					<Image
-						src="/assets/propic.jpg"
+						src="/assets/nicolas-guarini.jpg"
 						alt="Nicolas Guarini"
-						width={512}
-						height={512}
-						sizes="(max-width: 1024px) 60vw, 34vw"
-						className="aspect-square w-3/5 rounded-xl object-cover lg:w-full lg:max-w-md"
+						width={1280}
+						height={1600}
+						sizes="(max-width: 1024px) 80vw, 34vw"
+						className="aspect-[4/5] w-4/5 sm:w-3/5 rounded-xl object-cover lg:w-full lg:max-w-md"
 					/>
 					<div className="flex flex-col items-start gap-6">
 						<h2 className="text-title">About me</h2>
