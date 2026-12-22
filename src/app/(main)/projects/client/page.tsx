@@ -1,4 +1,4 @@
-import ProjectCard from "@/src/components/projectCard";
+import ClientGrid from "@/src/components/clientGrid";
 import { getProjects } from "@/src/lib/content";
 import { Metadata } from "next";
 import PageHeader from "@/src/components/layout/pageHeader";
@@ -18,20 +18,16 @@ export default async function Page() {
     const clientProjects = getProjects("client", 50);
     
 	return (
-		<div>
+		<>
 			<PageHeader
+				path="/projects/client"
 				title="Client Projects"
 				breadcrumbs={[{ label: "Projects", href: "/projects" }, { label: "Clients" }]}
 			/>
 
-
-            <div className="flex flex-wrap gap-10 gap-y-16 items-start justify-center pb-32 bg-section-long">
-                {clientProjects.map((project) => (
-                    <div key={project.slug}>
-                        <ProjectCard project={project} />
-                    </div>
-                ))}
-            </div>
-		</div>
+			<div className="wrap py-16 lg:py-24">
+				<ClientGrid projects={clientProjects} />
+			</div>
+		</>
 	);
 }

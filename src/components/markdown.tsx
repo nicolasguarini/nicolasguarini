@@ -13,6 +13,8 @@ export default function Markdown({ children }: { children: string }) {
 			remarkPlugins={[remarkGfm, [remarkMath, { singleDollarTextMath: false }]]}
 			rehypePlugins={[rehypeKatex]}
 			components={{
+				// Il titolo della pagina e' gia' l'unico h1
+				h1: 'h2',
 				pre: ({ children }) => <>{children}</>,
 				code: ({ className, children }) => {
 					const text = String(children);
@@ -30,7 +32,7 @@ export default function Markdown({ children }: { children: string }) {
 							width={1600}
 							height={900}
 							sizes="(max-width: 1024px) 100vw, 1024px"
-							className="max-w-full h-auto w-auto object-cover"
+							className="h-auto w-auto max-w-full"
 						/>
 					) : null,
 			}}

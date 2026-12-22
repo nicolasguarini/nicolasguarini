@@ -1,4 +1,4 @@
-import ProjectCard from "@/src/components/projectCard";
+import ProjectList from "@/src/components/projectList";
 import { getProjects } from "@/src/lib/content";
 import { Metadata } from "next";
 import PageHeader from "@/src/components/layout/pageHeader";
@@ -18,19 +18,16 @@ export default async function Page() {
     const personalProjects = getProjects("personal", 50);
     
 	return (
-		<div>
+		<>
 			<PageHeader
+				path="/projects/personal"
 				title="Personal Projects"
 				breadcrumbs={[{ label: "Projects", href: "/projects" }, { label: "Personal" }]}
 			/>
 
-            <div className="flex flex-wrap gap-10 gap-y-16 items-start justify-center pb-32 bg-section-long">
-                {personalProjects.map((project) => (
-                    <div key={project.slug}>
-                        <ProjectCard project={project} />
-                    </div>
-                ))}
-            </div>
-		</div>
+			<div className="wrap py-16 lg:py-24">
+				<ProjectList projects={personalProjects} />
+			</div>
+		</>
 	);
 }

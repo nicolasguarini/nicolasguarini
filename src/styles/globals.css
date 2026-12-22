@@ -2,85 +2,162 @@
 @plugin '@tailwindcss/typography';
 
 @theme {
-  --breakpoint-*: initial;
-  --breakpoint-xs: 475px;
-  --breakpoint-sm: 640px;
-  --breakpoint-md: 768px;
-  --breakpoint-lg: 1024px;
-  --breakpoint-xl: 1280px;
-  --breakpoint-2xl: 1536px;
+  --font-sans: var(--font-familjen), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
-  --font-geist: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --color-ground: #dfe3e2;
+  --color-ink: #14171a;
+  --color-muted: #4b5355;
+  --color-line: #b4bbba;
 
-  /* Palette del sito: prima era ripetuta come hex inline in 50 posti */
-  --color-ink: #ededed;
-  --color-muted: #a1a1a1;
-  --color-line: #333232;
+  /* I sei colori del cubo: ognuno e' una sezione del sito (vedi src/lib/cube.ts) */
+  --color-cube-u: #ffffff;
+  --color-cube-l: #ff7420;
+  --color-cube-f: #17ad68;
+  --color-cube-r: #d3202f;
+  --color-cube-b: #1c49cc;
+  --color-cube-d: #ffd21c;
 }
 
-/*
-  The default border color has changed to `currentcolor` in Tailwind CSS v4,
-  so we've added these compatibility styles to make sure everything still
-  looks the same as it did with Tailwind CSS v3.
-
-  If we ever want to remove these styles, we need to add an explicit border
-  color utility to any element that depends on these defaults.
-*/
 @layer base {
   *,
   ::after,
-  ::before,
-  ::backdrop,
-  ::file-selector-button {
-    border-color: var(--color-gray-200, currentcolor);
+  ::before {
+    border-color: var(--color-line);
   }
-}
 
-body {
+  html {
+    background: var(--color-ground);
+    color: var(--color-ink);
+    accent-color: var(--color-cube-b);
     -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3 {
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+
+  p { text-wrap: pretty; }
+
+  a { text-underline-offset: 0.18em; text-decoration-thickness: 0.07em; }
+
+  :focus-visible {
+    outline: 3px solid currentcolor;
+    outline-offset: 3px;
+  }
+
+  ::selection { background: var(--color-ink); color: var(--color-cube-d); }
+
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; opacity: 0.6; }
 }
 
-.bg-hero {
-    background-image: url("/assets/shapes-bg.webp");
-    background-size: contain;
-    background-repeat: no-repeat;
-    background-position: center;
+@utility wrap {
+  width: 100%;
+  max-width: 100rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 2.5vw, 2.5rem);
 }
 
-.bg-section {
-    background-image: url("/assets/shapes-bg-2.webp");
-    background-size: contain;
-    background-repeat: no-repeat;
-    background-position: center;    
+@utility text-display {
+  font-size: clamp(2.75rem, 7vw, 6rem);
 }
 
-.bg-section-long {
-    background-image: url("/assets/bg-section-long.webp");
-    background-size: contain;
-    background-repeat: no-repeat;
-    background-position: center;    
+@utility text-title {
+  font-size: clamp(2.25rem, 4.5vw, 4rem);
 }
 
-@media (max-width: 768px) {
-    .bg-hero {
-        background-image: url("/assets/hero-bg-portrait.webp");
-    }
-
-    .bg-section {
-        background-image: url("/assets/section-bg-portrait.webp");
-    }
-
-    .bg-section-long {
-        background-image: url("/assets/bg-section-long-portrait.webp");
-    }
+@utility text-item {
+  font-size: clamp(1.5rem, 2.4vw, 2.25rem);
 }
 
-.katex-html {
-    display: none;
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0 1.5rem;
+  font-weight: 600;
+  border: 2px solid var(--color-ink);
+  transition: background-color 150ms, color 150ms;
 }
+
+/*
+  Lo sviluppo 12x9 e' anche la griglia dell'hero: --cell e' il lato di uno sticker
+  e i vuoti della croce ospitano titolo, testo e comandi.
+*/
+.hero {
+  --gutter: clamp(1rem, 2.5vw, 2.5rem);
+  --cell: calc((100vw - 2 * var(--gutter)) / 12);
+  display: grid;
+  row-gap: 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .hero {
+    --cell: clamp(4.75rem, calc((100svh - 6rem) / 8.6), min(calc((100vw - 2 * var(--gutter)) / 12), 7.5rem));
+    gap: 0;
+    grid-template-columns: calc(var(--cell) * 3) calc(var(--cell) * 3) 1fr;
+    grid-template-rows: calc(var(--cell) * 3) calc(var(--cell) * 3) minmax(calc(var(--cell) * 3), auto);
+  }
+
+  .hero-status { grid-area: 1 / 1; }
+  .hero-title { grid-area: 1 / 3; }
+  .hero-clock { grid-area: 3 / 1; }
+  .hero-intro { grid-area: 3 / 3; }
+  .hero-net { grid-area: 1 / 1 / 4 / 4; }
+}
+
+.sticker {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: calc(100% / 12);
+  height: calc(100% / 9);
+  padding: 1.5px;
+  background-clip: content-box;
+}
+
+/* Prose */
+.prose {
+  --tw-prose-body: var(--color-ink);
+  --tw-prose-headings: var(--color-ink);
+  --tw-prose-links: var(--color-ink);
+  --tw-prose-bold: var(--color-ink);
+  --tw-prose-code: var(--color-ink);
+  --tw-prose-bullets: var(--color-ink);
+  --tw-prose-counters: var(--color-muted);
+  --tw-prose-captions: var(--color-muted);
+  --tw-prose-quotes: var(--color-ink);
+  --tw-prose-hr: var(--color-line);
+  --tw-prose-th-borders: var(--color-ink);
+  --tw-prose-td-borders: var(--color-line);
+  --tw-prose-pre-bg: var(--color-ink);
+  --tw-prose-pre-code: #e9ecea;
+}
+
+.prose :where(h2, h3) { font-weight: 600; }
+
+.prose :not(pre) > code {
+  padding: 0.1em 0.3em;
+  background: var(--color-cube-u);
+  font-weight: 500;
+}
+
 /* Typography aggiunge i backtick attorno al codice inline: non servono */
 .prose code::before,
-.prose code::after {
-    content: none;
-}
+.prose code::after { content: none; }
+
+.prose pre { border-radius: 0; }
+.prose table { display: block; overflow-x: auto; }
+
+/* Sintassi con i colori del cubo */
+.token:is(.comment, .prolog) { color: #98a3a2; }
+.token:is(.keyword, .tag, .selector, .atrule) { color: #ff9a5c; }
+.token:is(.string, .attr-value, .char) { color: #ffd95a; }
+.token:is(.function, .class-name) { color: #58d99b; }
+.token:is(.number, .boolean, .constant, .property, .attr-name, .key) { color: #9db6ff; }
+
+.katex-html { display: none; }

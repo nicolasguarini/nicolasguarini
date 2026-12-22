@@ -16,7 +16,19 @@ export const Mermaid = ({ chart }: { chart: string }) => {
         queue = queue.then(async () => {
             try {
                 const { default: mermaid } = await import('mermaid')
-                mermaid.initialize({ startOnLoad: false, theme: 'dark', securityLevel: 'strict' })
+                mermaid.initialize({ startOnLoad: false, theme: 'base',
+                    themeVariables: {
+                        fontFamily: 'inherit',
+                        useGradient: false,
+                        dropShadow: 'none',
+                        background: '#dfe3e2',
+                        primaryColor: '#ffffff',
+                        primaryTextColor: '#14171a',
+                        primaryBorderColor: '#14171a',
+                        lineColor: '#14171a',
+                        secondaryColor: '#ffd21c',
+                        tertiaryColor: '#dfe3e2',
+                    }, securityLevel: 'strict' })
                 const { svg } = await mermaid.render(id, chart)
                 if (!cancelled) setSvg(svg)
             } catch (e) {
@@ -27,7 +39,7 @@ export const Mermaid = ({ chart }: { chart: string }) => {
         return () => { cancelled = true }
     }, [chart, id])
 
-    if (error) return <pre className="text-red-400">{`Mermaid error: ${error}`}</pre>
+    if (error) return <pre className="text-cube-r">{`Mermaid error: ${error}`}</pre>
 
     return <div className="my-8 flex justify-center overflow-x-auto" dangerouslySetInnerHTML={{ __html: svg }} />
 }

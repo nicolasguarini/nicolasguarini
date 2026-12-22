@@ -1,25 +1,10 @@
-"use client"
-import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter'
-import { dracula } from "react-syntax-highlighter/dist/esm/styles/prism"
+import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
 
-/** `language` e' opzionale: i fence senza linguaggio finiscono come `text`. */
-export const CodeBlock = ({
-    value,
-}: {
-    value: { code?: string; language?: string }
-}) => {
-    const { code, language } = value;
-
-    if (!code) return null;
-
-    return (
-        <SyntaxHighlighter
-            showInlineLineNumbers={true}
-            language={language ?? 'text'}
-            style={dracula}
-            customStyle={{ padding: '1em' }}
-        >
-            {code}
-        </SyntaxHighlighter>
-    )
-}
+/** `language` e' opzionale: i fence senza linguaggio finiscono come `text`. I colori sono in globals.css. */
+export const CodeBlock = ({ value: { code, language } }: { value: { code?: string; language?: string } }) =>
+	code ? (
+		// codeTagProps vuoto: altrimenti la libreria mette comunque colore e ombra inline sul <code>
+		<SyntaxHighlighter language={language ?? 'text'} useInlineStyles={false} codeTagProps={{}}>
+			{code}
+		</SyntaxHighlighter>
+	) : null;
