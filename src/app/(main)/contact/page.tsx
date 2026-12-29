@@ -1,16 +1,16 @@
+import { socialMeta } from '@/src/lib/seo';
 import ContactForm from "@/src/components/contactForm"
 import { Metadata } from "next"
 import PageHeader from "@/src/components/layout/pageHeader"
 
+const DESCRIPTION = "If you have an interesting idea, a job offer, a project that you would like to start, if you want to ask me anything, or if you just want to say hello, contact me!";
+
 export const metadata: Metadata = {
 	alternates: { canonical: "/contact" },
 	title: "Contact",
-    description: "If you have an interesting idea, a job offer, a project that you would like to start, if you want to ask me anything, or if you just want to say hello, contact me!",
+	description: DESCRIPTION,
 
-    openGraph: {
-        title: "Contact",
-        description: "If you have an interesting idea, a job offer, a project that you would like to start, if you want to ask me anything, or if you just want to say hello, contact me!",
-    }
+	...socialMeta('/contact', 'Contact', DESCRIPTION),
 }
 
 export default function Page() {

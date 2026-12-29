@@ -11,7 +11,6 @@ export type Post = {
 	publishedAt: string;
 	updatedAt?: string;
 	categories?: string[];
-	featuredImage?: string;
 	contentLength: number;
 	content: string;
 };
@@ -27,8 +26,6 @@ export type Project = {
 	finishedDate?: string;
 	url?: string;
 	updatedAt?: string;
-	/** Anteprima social */
-	featuredImage?: string;
 	/** Immagine nelle liste e in testa alla pagina; senza, si usa il primo screenshot */
 	cover?: string;
 	images?: { src: string; alt?: string }[];

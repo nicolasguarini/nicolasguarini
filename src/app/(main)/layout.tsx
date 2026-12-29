@@ -5,7 +5,7 @@ import CursorDots from '@/src/components/cursorDots';
 import Navbar from '@/src/components/layout/navbar';
 import Footer from '@/src/components/layout/footer';
 import { SpeedInsights } from "@vercel/speed-insights/next"
-import { SITE_DESCRIPTION, personSchema, websiteSchema } from '@/src/lib/seo';
+import { SITE_DESCRIPTION, personSchema, websiteSchema, socialMeta } from '@/src/lib/seo';
 import { baseUrl } from '@/src/lib/env';
 import { geist } from '@/src/lib/fonts';
 import JsonLd from '@/src/components/jsonLd';
@@ -48,33 +48,7 @@ export const metadata: Metadata = {
 		'nextjs',
 	],
 	creator: 'Nicolas Guarini',
-	openGraph: {
-		title: {
-			template: '%s | Nicolas Guarini',
-			default: 'Nicolas Guarini | Personal Website',
-		},
-		description: SITE_DESCRIPTION,
-		url: baseUrl,
-		locale: 'en-US',
-		type: 'website',
-		images: [
-			{
-				url: '/assets/site-image.jpg',
-				width: 1200,
-				height: 630,
-				alt: 'Nicolas Guarini',
-			},
-		],
-	},
-	twitter: {
-		card: 'summary_large_image',
-		title: {
-			template: '%s | Nicolas Guarini',
-			default: 'Nicolas Guarini | Personal Website',
-		},
-		description: SITE_DESCRIPTION,
-		images: ['/assets/site-image.jpg'],
-	},
+	...socialMeta('/', 'Nicolas Guarini', SITE_DESCRIPTION),
 	alternates: {
 		canonical: '/',
 		types: {

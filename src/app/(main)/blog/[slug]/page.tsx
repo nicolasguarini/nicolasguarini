@@ -7,7 +7,7 @@ import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import JsonLd from "@/src/components/jsonLd";
 import { baseUrl } from "@/src/lib/env";
-import { blogPostingSchema } from "@/src/lib/seo";
+import { blogPostingSchema, socialImage, socialMeta } from "@/src/lib/seo";
 
 export async function generateMetadata({
     params,
@@ -19,29 +19,12 @@ export async function generateMetadata({
 
     if (!post) return {};
 
-    const ogImage = post.featuredImage
-        ? post.featuredImage
-        : undefined;
-
     return {
         title: post.title,
         description: post.excerpt,
         alternates: { canonical: `/blog/${slug}` },
 
-        openGraph: {
-            type: "article",
-            title: post.title,
-            description: post.excerpt,
-            url: `/blog/${slug}`,
-            publishedTime: post.publishedAt,
-            ...(ogImage ? { images: [{ url: ogImage, width: 1200, height: 630 }] } : {}),
-        },
-        twitter: {
-            card: "summary_large_image",
-            title: post.title,
-            description: post.excerpt,
-            ...(ogImage ? { images: [ogImage] } : {}),
-        },
+        ...socialMeta(`/blog/${slug}`, post.title, post.excerpt, post.publishedAt),
     }
 }
 
@@ -63,7 +46,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
         description: post.excerpt,
         slug,
         publishedAt: post.publishedAt,
-        imageUrl: post.featuredImage ? `${baseUrl}${post.featuredImage}` : undefined,
+        imageUrl: `${baseUrl}${socialImage(`/blog/${post.slug}`)}`,
         categories: post.categories,
     });
 

@@ -1,18 +1,18 @@
+import { socialMeta } from '@/src/lib/seo';
 import ProjectGrid from "@/src/components/projectGrid";
 import SectionHead from "@/src/components/sectionHead";
 import { getProjects } from "@/src/lib/content";
 import { Metadata } from "next";
 import PageHeader from "@/src/components/layout/pageHeader";
 
+const DESCRIPTION = "Explore my latest work, featuring both personal projects and client collaborations. You can dive deeper into each category and discover more.";
+
 export const metadata: Metadata = {
 	alternates: { canonical: "/projects" },
 	title: "Projects",
-	description: "Explore my latest work, featuring both personal projects and client collaborations. You can dive deeper into each category and discover more.",
+	description: DESCRIPTION,
 
-	openGraph: {
-		title: "Projects",
-		description: "Explore my latest work, featuring both personal projects and client collaborations. You can dive deeper into each category and discover more.",
-	},
+	...socialMeta('/projects', 'Projects', DESCRIPTION),
 }
 
 export default async function Projects() {

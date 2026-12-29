@@ -1,17 +1,17 @@
+import { socialMeta } from '@/src/lib/seo';
 import ProjectGrid from "@/src/components/projectGrid";
 import { getProjects } from "@/src/lib/content";
 import { Metadata } from "next";
 import PageHeader from "@/src/components/layout/pageHeader";
 
+const DESCRIPTION = "My portfolio of personal projects, showcasing my skills, creativity, and passion for technology. From innovative solutions to experimental ideas, see what I've been building.";
+
 export const metadata: Metadata = {
 	alternates: { canonical: "/projects/personal" },
     title: "Personal Projects",
-    description: "My portfolio of personal projects, showcasing my skills, creativity, and passion for technology. From innovative solutions to experimental ideas, see what I've been building.",
+	description: DESCRIPTION,
 
-    openGraph: {
-        title: "Personal Projects",
-        description: "My portfolio of personal projects, showcasing my skills, creativity, and passion for technology. From innovative solutions to experimental ideas, see what I've been building.",
-    }
+	...socialMeta('/projects/personal', 'Personal projects', DESCRIPTION),
 }
 
 export default async function Page() {

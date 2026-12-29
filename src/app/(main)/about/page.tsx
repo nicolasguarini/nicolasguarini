@@ -1,3 +1,4 @@
+import { socialMeta } from '@/src/lib/seo';
 import Image from "next/image";
 import type { Metadata } from "next";
 import PageHeader from "@/src/components/layout/pageHeader";
@@ -13,15 +14,7 @@ export const metadata: Metadata = {
 	title: "About Me",
 	description: ABOUT_DESCRIPTION,
 	alternates: { canonical: "/about" },
-	openGraph: {
-		title: "About Me",
-		description: ABOUT_DESCRIPTION,
-		url: "/about",
-	},
-	twitter: {
-		title: "About Me",
-		description: ABOUT_DESCRIPTION,
-	},
+	...socialMeta('/about', 'About me', ABOUT_DESCRIPTION),
 }
 
 const WORK: Entry[] = [

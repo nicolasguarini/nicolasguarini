@@ -1,3 +1,4 @@
+import { socialMeta } from '@/src/lib/seo';
 import ProjectPage from "@/src/components/layout/projectPage";
 import { getProject, getProjects } from "@/src/lib/content";
 import { Metadata } from "next";
@@ -18,11 +19,7 @@ export async function generateMetadata({
         title: project.name,
         description: project.excerpt,
 
-        openGraph: {
-            title: project.name,
-            description: project.excerpt ?? "",
-            ...(project.featuredImage ? { images: [project.featuredImage] } : {})
-        }
+        ...socialMeta(`/projects/personal/${slug}`, project.name, project.excerpt),
     }
 }
 
