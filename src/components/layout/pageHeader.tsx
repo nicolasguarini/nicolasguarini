@@ -1,36 +1,31 @@
+import { fitStyle } from '@/src/lib/utils';
 import Breadcrumbs, { type Crumb } from '../breadcrumbs';
+import DotField from '../dotField';
 
-/**
- * Intestazione delle pagine interne: h1 + breadcrumb + intro.
- * Il blocco era duplicato in 6 pagine, con padding e markup che divergevano.
- */
+/** Testata delle pagine interne: stessi puntini della home, fermi e diversi per ogni titolo. */
 export default function PageHeader({
 	title,
 	breadcrumbs,
 	intro,
+	compact = false,
 	children,
 }: {
 	title: string;
 	breadcrumbs: Crumb[];
 	intro?: string;
+	/** Titoli lunghi (articoli, nomi di repository) */
+	compact?: boolean;
 	children?: React.ReactNode;
 }) {
 	return (
-		<div className="flex flex-col gap-5 py-12 lg:py-24 items-center bg-section">
-			<h1 className="font-bold text-4xl text-center">{title}</h1>
-			<Breadcrumbs items={breadcrumbs} />
-
-			{intro && (
-				<p className="max-w-2xl mx-auto mt-8 text-lg text-muted text-center">
-					{intro}
-				</p>
-			)}
-
-			{children && (
-				<div className="max-w-2xl mx-auto mt-8 flex flex-col gap-6 text-lg text-muted">
-					{children}
-				</div>
-			)}
+		<div className="relative -mt-24 mb-14 overflow-hidden border-b lg:mb-20">
+			<DotField seed={title} className="header-mask" />
+			<div className="wrap relative pt-32 pb-14 lg:pt-44 lg:pb-20">
+				<Breadcrumbs items={breadcrumbs} className="text-muted" />
+				<h1 style={fitStyle(title)} className={`mt-6 max-w-[20ch] ${compact ? 'text-fit' : 'text-hero'}`}>{title}</h1>
+				{intro && <p className="mt-6 max-w-[56ch] text-lg leading-relaxed text-ink/80">{intro}</p>}
+				{children}
+			</div>
 		</div>
 	);
 }

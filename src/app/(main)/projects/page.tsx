@@ -1,37 +1,38 @@
-import ClientProjectsSection from "@/src/components/clientProjectsSection";
-import PersonalProjectsSection from "@/src/components/personalProjectsSection";
+import { socialMeta } from '@/src/lib/seo';
+import ProjectGrid from "@/src/components/projectGrid";
+import SectionHead from "@/src/components/sectionHead";
 import { getProjects } from "@/src/lib/content";
 import { Metadata } from "next";
 import PageHeader from "@/src/components/layout/pageHeader";
 
+const DESCRIPTION = "Explore my latest work, featuring both personal projects and client collaborations. You can dive deeper into each category and discover more.";
+
 export const metadata: Metadata = {
 	alternates: { canonical: "/projects" },
 	title: "Projects",
-	description: "Explore my latest work, featuring both personal projects and client collaborations. You can dive deeper into each category and discover more.",
+	description: DESCRIPTION,
 
-	openGraph: {
-		title: "Projects",
-		description: "Explore my latest work, featuring both personal projects and client collaborations. You can dive deeper into each category and discover more.",
-	},
+	...socialMeta('/projects', 'Projects', DESCRIPTION),
 }
 
 export default async function Projects() {
-    const [personalProjects, clientProjects] = [
-        getProjects("personal", 4),
-        getProjects("client", 4),
-    ];
-    
     return (
-        <div>
+        <>
             <PageHeader
-            	title="Projects"
-            	breadcrumbs={[{ label: "Projects" }]}
-            	intro="Explore my latest work, featuring both personal projects and client collaborations. You can dive deeper into each category and discover more."
+                title="Projects"
+                breadcrumbs={[{ label: "Projects" }]}
+                intro="Explore my latest work, featuring both personal projects and client collaborations. You can dive deeper into each category and discover more."
             />
 
-            <PersonalProjectsSection personalProjects={personalProjects} />
+            <section className="wrap pb-20 lg:pb-28">
+                <SectionHead title="For clients" href="/projects/client" link="All client projects" />
+                <ProjectGrid projects={getProjects("client", 4)} />
+            </section>
 
-			<ClientProjectsSection clientProjects={clientProjects} />
-        </div>
-    )
+            <section className="wrap pb-20 lg:pb-28">
+                <SectionHead title="Personal" href="/projects/personal" link="All personal projects" />
+                <ProjectGrid projects={getProjects("personal", 4)} />
+            </section>
+        </>
+    );
 }

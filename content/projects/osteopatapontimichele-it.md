@@ -9,6 +9,7 @@ finishedDate: "2023-12-05"
 url: "https://osteopatapontimichele.it/"
 updatedAt: "2024-08-13T14:39:53Z"
 featuredImage: "/content/osteopatapontimichele-it/1dfe4d48a31c79111dd9e1dc076bc521f279d9e1.png"
+cover: "/assets/covers/osteopatapontimichele-it.jpg"
 images: [{"src":"/content/osteopatapontimichele-it/defd659d7dd92a5bba7e07f3090af227ca83fe06.jpg"}]
 ---
 

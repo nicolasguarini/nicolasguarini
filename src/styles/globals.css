@@ -2,85 +2,198 @@
 @plugin '@tailwindcss/typography';
 
 @theme {
-  --breakpoint-*: initial;
-  --breakpoint-xs: 475px;
-  --breakpoint-sm: 640px;
-  --breakpoint-md: 768px;
-  --breakpoint-lg: 1024px;
-  --breakpoint-xl: 1280px;
-  --breakpoint-2xl: 1536px;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
-  --font-geist: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-
-  /* Palette del sito: prima era ripetuta come hex inline in 50 posti */
+  --color-ground: #04060c;
   --color-ink: #ededed;
-  --color-muted: #a1a1a1;
-  --color-line: #333232;
+  --color-muted: #a1a8b8;
+  --color-line: #222a3d;
+  --color-blue: #1d46ff;
+  --color-bright: #8fa8ff;
 }
 
-/*
-  The default border color has changed to `currentcolor` in Tailwind CSS v4,
-  so we've added these compatibility styles to make sure everything still
-  looks the same as it did with Tailwind CSS v3.
-
-  If we ever want to remove these styles, we need to add an explicit border
-  color utility to any element that depends on these defaults.
-*/
 @layer base {
   *,
   ::after,
-  ::before,
-  ::backdrop,
-  ::file-selector-button {
-    border-color: var(--color-gray-200, currentcolor);
+  ::before { border-color: var(--color-line); }
+
+  html {
+    background: var(--color-ground);
+    color: var(--color-ink);
+    accent-color: var(--color-blue);
+    color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 {
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1.04;
+    text-wrap: balance;
+  }
+
+  p { text-wrap: pretty; }
+  a { text-underline-offset: 0.2em; text-decoration-thickness: 0.07em; }
+
+  :focus-visible {
+    outline: 3px solid currentcolor;
+    outline-offset: 3px;
+  }
+
+  ::selection { background: var(--color-blue); color: #fff; }
+
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; opacity: 0.6; }
+}
+
+@utility wrap {
+  width: 100%;
+  max-width: 96rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 3.5vw, 3.5rem);
+}
+
+@utility text-hero { font-size: clamp(2.75rem, 6.6vw, 6rem); }
+@utility text-display { font-size: clamp(2.5rem, 6vw, 5.5rem); }
+/* Come text-display, ma la parola piu' lunga (--chars, vedi fitStyle) entra sempre in --room */
+@utility text-fit {
+  --room: calc(100vw - 2.5rem);
+  font-size: min(clamp(2.5rem, 6vw, 5.5rem), calc(var(--room) / var(--chars) / 0.57));
+}
+
+@utility text-title { font-size: clamp(2rem, 4vw, 3.5rem); }
+@utility text-item { font-size: clamp(1.375rem, 2vw, 1.875rem); }
+
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0 1.5rem;
+  border: 1.5px solid currentcolor;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  transition: background-color 150ms, color 150ms, border-color 150ms;
+}
+
+@utility btn-solid {
+  background: #fff;
+  border-color: #fff;
+  color: #04060c;
+  &:hover { background: var(--color-blue); border-color: var(--color-blue); color: #fff; }
+}
+
+@utility btn-quiet {
+  background: var(--color-ground);
+  border-color: #56607a;
+  &:hover { border-color: #fff; }
+}
+
+/* Sotto testo e menu i puntini restano tenui, cosi' il contrasto non dipende dall'animazione */
+.hero-mask { mask-image: linear-gradient(to top, #000 0, #000 12rem, transparent 20rem); }
+
+.header-mask {
+  mask-image: linear-gradient(to right, rgb(0 0 0 / 0.28) 40%, #000 90%), linear-gradient(to bottom, transparent 4rem, #000 10rem);
+  mask-composite: intersect;
+}
+
+@media (max-width: 767px) {
+  .header-mask { opacity: 0.4; }
+}
+
+@media (min-width: 1024px) {
+  .hero-mask {
+    mask-image: linear-gradient(to right, rgb(0 0 0 / 0.28) 45%, #000 70%), linear-gradient(to bottom, transparent 4rem, #000 11rem);
+    mask-composite: intersect;
   }
 }
 
-body {
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+/* Menu da telefono: il fondo lo disegna il canvas, qui entrano ed escono le voci */
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  overflow-y: auto;
+  background: transparent;
+  &::backdrop { background: transparent; }
+}
+html:has(.menu[open]) { overflow: hidden; }
+
+.menu-body { animation: menu-fade 200ms 120ms backwards; }
+.menu[data-closing] .menu-body { opacity: 0; transition: opacity 180ms 200ms; }
+
+.menu-link {
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+  padding-block: 0.1em 0.16em;
+  font-size: clamp(1.75rem, min(15vw, 10svh), 5rem);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+  outline-offset: -3px;
+  transition: opacity 150ms;
+  &:active { opacity: 0.6; }
+  &[aria-current]::after { content: ''; width: 0.22em; height: 0.22em; border-radius: 50%; background: currentcolor; }
+}
+.menu-link { animation: menu-link 600ms cubic-bezier(0.16, 1, 0.3, 1) calc(160ms + var(--i) * 45ms) backwards; }
+.menu-dot-off { opacity: 0; animation: menu-dot 300ms 200ms backwards; }
+.menu[data-closing] .menu-link { transform: translateY(105%); transition: transform 260ms cubic-bezier(0.5, 0, 0.9, 0.4) calc((4 - var(--i)) * 25ms); }
+.menu[data-closing] .menu-dot-off { opacity: 1; transition: opacity 200ms; }
+
+@keyframes menu-fade { from { opacity: 0; } }
+@keyframes menu-link { from { transform: translateY(105%); } }
+@keyframes menu-dot { from { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .menu[open] :is(.menu-body, .menu-link, .menu-dot-off) { transition: none; animation: none; }
 }
 
-.bg-hero {
-    background-image: url("/assets/shapes-bg.webp");
-    background-size: contain;
-    background-repeat: no-repeat;
-    background-position: center;
+/* Fascia blu: il fondo sta sotto ai puntini del mouse (-1), il testo sopra */
+.band { position: relative; }
+.band::before { content: ''; position: absolute; inset: 0; z-index: -2; background: var(--color-blue); }
+
+.prose {
+  --tw-prose-body: var(--color-ink);
+  --tw-prose-headings: var(--color-ink);
+  --tw-prose-links: var(--color-bright);
+  --tw-prose-bold: var(--color-ink);
+  --tw-prose-code: var(--color-ink);
+  --tw-prose-bullets: var(--color-bright);
+  --tw-prose-counters: var(--color-muted);
+  --tw-prose-captions: var(--color-muted);
+  --tw-prose-quotes: var(--color-ink);
+  --tw-prose-hr: var(--color-line);
+  --tw-prose-th-borders: var(--color-ink);
+  --tw-prose-td-borders: var(--color-line);
+  --tw-prose-pre-bg: #0b1020;
+  --tw-prose-pre-code: #e6ebe6;
 }
 
-.bg-section {
-    background-image: url("/assets/shapes-bg-2.webp");
-    background-size: contain;
-    background-repeat: no-repeat;
-    background-position: center;    
+.prose :not(pre) > code {
+  padding: 0.1em 0.35em;
+  border-radius: 0.25rem;
+  background: #19213a;
+  font-weight: 500;
 }
 
-.bg-section-long {
-    background-image: url("/assets/bg-section-long.webp");
-    background-size: contain;
-    background-repeat: no-repeat;
-    background-position: center;    
-}
-
-@media (max-width: 768px) {
-    .bg-hero {
-        background-image: url("/assets/hero-bg-portrait.webp");
-    }
-
-    .bg-section {
-        background-image: url("/assets/section-bg-portrait.webp");
-    }
-
-    .bg-section-long {
-        background-image: url("/assets/bg-section-long-portrait.webp");
-    }
-}
-
-.katex-html {
-    display: none;
-}
 /* Typography aggiunge i backtick attorno al codice inline: non servono */
 .prose code::before,
-.prose code::after {
-    content: none;
-}
+.prose code::after { content: none; }
+
+.prose pre { border: 1px solid var(--color-line); }
+.prose table { display: block; overflow-x: auto; }
+.prose img { border-radius: 0.5rem; }
+
+.token:is(.comment, .prolog) { color: #8a94ab; }
+.token:is(.keyword, .tag, .selector, .atrule) { color: #8fa8ff; }
+.token:is(.string, .attr-value, .char) { color: #a9e0c0; }
+.token:is(.function, .class-name) { color: #7fd0ff; }
+.token:is(.number, .boolean, .constant, .property, .attr-name, .key) { color: #f0c49a; }
+
+.katex-html { display: none; }

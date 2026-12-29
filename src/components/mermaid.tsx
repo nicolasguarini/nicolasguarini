@@ -16,7 +16,19 @@ export const Mermaid = ({ chart }: { chart: string }) => {
         queue = queue.then(async () => {
             try {
                 const { default: mermaid } = await import('mermaid')
-                mermaid.initialize({ startOnLoad: false, theme: 'dark', securityLevel: 'strict' })
+                mermaid.initialize({ startOnLoad: false, theme: 'base',
+                    themeVariables: {
+                        fontFamily: 'inherit',
+                        useGradient: false,
+                        dropShadow: 'none',
+                        background: '#04060c',
+                        primaryColor: '#0f1730',
+                        primaryTextColor: '#ededed',
+                        primaryBorderColor: '#8fa8ff',
+                        lineColor: '#a1a8b8',
+                        secondaryColor: '#1a2550',
+                        tertiaryColor: '#080c18',
+                    }, securityLevel: 'strict' })
                 const { svg } = await mermaid.render(id, chart)
                 if (!cancelled) setSvg(svg)
             } catch (e) {

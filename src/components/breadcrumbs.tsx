@@ -30,7 +30,7 @@ export default function Breadcrumbs({
 	};
 
 	return (
-		<nav aria-label="Breadcrumb" className={`text-muted ${className}`}>
+		<nav aria-label="Breadcrumb" className={className}>
 			<ol className="flex flex-wrap items-center gap-x-2">
 				{trail.map((crumb, index) => {
 					const isLast = index === trail.length - 1;
@@ -40,14 +40,14 @@ export default function Breadcrumbs({
 							{crumb.href && !isLast ? (
 								<Link
 									href={crumb.href}
-									className="hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black rounded-sm"
+									className="underline hover:no-underline"
 								>
 									{crumb.label}
 								</Link>
 							) : (
 								<span aria-current={isLast ? 'page' : undefined}>{crumb.label}</span>
 							)}
-							{!isLast && <span aria-hidden="true">{'>'}</span>}
+							{!isLast && <span aria-hidden="true">/</span>}
 						</li>
 					);
 				})}

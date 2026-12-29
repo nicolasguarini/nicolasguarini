@@ -1,14 +1,38 @@
+import type { Metadata } from 'next';
 import { baseUrl } from './env';
 
 export const SITE_NAME = 'Nicolas Guarini';
 export const SITE_DESCRIPTION =
-	'Software engineer at Elmec Informatica, working on backend services and the infrastructure they run on. MSc in Computer Science. Open to freelance work.';
+	'Software engineer at Elmec Informatica, working on backend services and the infrastructure they run on. MSc in Computer Science.';
 
 export const SOCIAL_PROFILES = [
 	'https://github.com/nicolasguarini',
 	'https://www.linkedin.com/in/nicolasguarini/',
 	'https://www.instagram.com/nicolas.guarini/',
 ];
+
+/** Immagine social della pagina, vedi app/og */
+export const socialImage = (path: string) => `/og${path === '/' ? '/home' : path}.jpg`;
+
+/**
+ * Open Graph e Twitter di una pagina. Next non unisce questi campi con quelli del layout, li sostituisce:
+ * vanno quindi sempre dati per intero, immagine compresa.
+ */
+export const socialMeta = (path: string, title: string, description = '', publishedTime?: string): Metadata => {
+	const images = [{ url: socialImage(path), width: 1200, height: 630, alt: title }];
+	return {
+		openGraph: {
+			...(publishedTime ? { type: 'article', publishedTime } : { type: 'website' }),
+			title,
+			description,
+			url: path,
+			siteName: SITE_NAME,
+			locale: 'en_US',
+			images,
+		},
+		twitter: { card: 'summary_large_image', title, description, images },
+	};
+};
 
 /** Schema.org Person: aggancia il sito all'identita' nel Knowledge Graph. */
 export const personSchema = {
@@ -17,7 +41,7 @@ export const personSchema = {
 	'@id': `${baseUrl}/#person`,
 	name: SITE_NAME,
 	url: baseUrl,
-	image: `${baseUrl}/assets/propic.jpg`,
+	image: `${baseUrl}/assets/nicolas-guarini.jpg`,
 	email: 'mailto:web@nicolasguarini.it',
 	jobTitle: 'Software Engineer',
 	description: SITE_DESCRIPTION,

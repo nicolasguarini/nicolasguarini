@@ -9,6 +9,7 @@ finishedDate: "2024-07-24"
 url: "https://ralphsibiza.es/"
 updatedAt: "2024-08-13T14:39:58Z"
 featuredImage: "/content/ralphsibiza-es/7dc89bf77768f9847f190ae8021120fda7c4fe44.jpg"
+cover: "/assets/covers/ralphsibiza-es.jpg"
 images: [{"src":"/content/ralphsibiza-es/748b0548ed76c0101aaacca4eb14f8e6e4bee348.jpg"}]
 ---
 

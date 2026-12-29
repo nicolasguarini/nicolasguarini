@@ -9,6 +9,7 @@ finishedDate: "2019-09-19"
 url: "https://ralpholtreilpub.it/"
 updatedAt: "2024-08-13T14:38:57Z"
 featuredImage: "/content/ralpholtreilpub-it/141b8fcac47592f3aa21c05d723e9a83d90a901f.jpg"
+cover: "/assets/covers/ralpholtreilpub-it.jpg"
 images: [{"src":"/content/ralpholtreilpub-it/41e6fc38dd942cc3a50236d6af8b502082e3a385.jpg"}]
 ---
 
